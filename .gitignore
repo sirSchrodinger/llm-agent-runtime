@@ -1,0 +1,16 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+*.db
+*.log
+logs/
+reports/
+goals/
+proposals/
+audits/
+prompts/_reference_anthropic/
+.venv/
+venv/
+USER_PROFILE.md
+.DS_Store

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# karpathy-tick — single systemd-called tick.
+#
+# Runs: master tick + worker drain. Designed to be invoked every 5 min
+# by karpathy-tick.timer (systemd user unit).
+#
+# Bounded wall time: workers drain at most --limit packets per call.
+# If no pending packets, exits early.
+
+set -euo pipefail
+
+KARPATHY_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$KARPATHY_DIR"
+
+# Resolve `uv` — systemd user units don't inherit PATH the same way.
+if [[ -x "$HOME/.local/bin/uv" ]]; then
+    UV_BIN="$HOME/.local/bin/uv"
+elif command -v uv >/dev/null 2>&1; then
+    UV_BIN="$(command -v uv)"
+else
+    echo "uv not found" >&2
+    exit 1
+fi
+
+exec "$UV_BIN" run --project "$KARPATHY_DIR" python -m karpathy.cli tick "$@"

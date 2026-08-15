@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# karpathy CLI thin wrapper. Uses uv to resolve the project's venv.
+exec uv run --project "$(dirname "$0")/.." python -m karpathy.cli "$@"

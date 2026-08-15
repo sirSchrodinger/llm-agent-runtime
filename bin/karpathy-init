@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# First-time setup. Creates uv venv, syncs deps, runs DB migrations.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+echo "→ uv sync"
+uv sync
+
+echo "→ initializing karpathy.db"
+uv run python -m karpathy.cli init
+
+echo
+echo "✓ karpathy ready. Try:"
+echo "   ./bin/karpathy goal add \"test hedefi\""
+echo "   ./bin/karpathy goal list"
+echo "   ./bin/karpathy status"

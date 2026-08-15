@@ -1,0 +1,13 @@
+[Unit]
+Description=karpathy — fire one tick every 5 minutes
+Requires=karpathy-tick.service
+
+[Timer]
+# First fire 60s after boot, then every 5 min.
+OnBootSec=60
+OnUnitActiveSec=5min
+AccuracySec=15s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

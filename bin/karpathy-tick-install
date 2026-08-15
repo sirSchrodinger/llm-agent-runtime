@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Install + enable the karpathy-tick.timer (systemd user unit).
+# Idempotent — re-run safe.
+
+set -euo pipefail
+
+SRC_DIR="$(cd "$(dirname "$0")/.." && pwd)/systemd"
+DST_DIR="$HOME/.config/systemd/user"
+
+mkdir -p "$DST_DIR"
+install -m 644 "$SRC_DIR/karpathy-tick.service" "$DST_DIR/karpathy-tick.service"
+install -m 644 "$SRC_DIR/karpathy-tick.timer"   "$DST_DIR/karpathy-tick.timer"
+
+systemctl --user daemon-reload
+systemctl --user enable --now karpathy-tick.timer
+
+echo "✓ karpathy-tick.timer enabled (every 5 min)"
+echo
+echo "Useful commands:"
+echo "  systemctl --user list-timers karpathy*"
+echo "  systemctl --user status karpathy-tick.service"
+echo "  journalctl --user -u karpathy-tick.service -n 50 --no-pager"
+echo "  systemctl --user stop karpathy-tick.timer    # pause"
+echo "  systemctl --user disable karpathy-tick.timer # remove"

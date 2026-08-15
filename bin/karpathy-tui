@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# karpathy-tui — launches the TUI in a dedicated terminal window.
+#
+# Detects the best available terminal emulator and spawns karpathy in
+# its own window so GNOME treats it as a separate app (own dock icon,
+# own alt-tab entry).
+#
+# Manual invocation: ./bin/karpathy-tui
+# From .desktop:     handled automatically by karpathy.desktop
+
+set -euo pipefail
+
+KARPATHY_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$KARPATHY_DIR"
+
+# Resolve `uv` path explicitly — .desktop launchers don't inherit PATH the
+# same way an interactive shell does.
+if [[ -x "$HOME/.local/bin/uv" ]]; then
+    UV_BIN="$HOME/.local/bin/uv"
+elif command -v uv >/dev/null 2>&1; then
+    UV_BIN="$(command -v uv)"
+else
+    echo "uv not found in PATH or ~/.local/bin/" >&2
+    exit 1
+fi
+
+CMD="$UV_BIN run --project $KARPATHY_DIR python -m karpathy.cli tui"
+
+# Pick terminal emulator. Order = best app-feel first.
+if command -v kitty >/dev/null 2>&1; then
+    exec kitty --class=karpathy --title="karpathy" \
+        --override "font_size=11" \
+        --override "background_opacity=0.96" \
+        sh -c "$CMD"
+
+elif command -v foot >/dev/null 2>&1; then
+    exec foot --app-id=karpathy --title="karpathy" sh -c "$CMD"
+
+elif command -v wezterm >/dev/null 2>&1; then
+    exec wezterm start --class karpathy --title "karpathy" -- sh -c "$CMD"
+
+elif command -v alacritty >/dev/null 2>&1; then
+    exec alacritty --class=karpathy,karpathy --title="karpathy" -e sh -c "$CMD"
+
+elif command -v gnome-terminal >/dev/null 2>&1; then
+    # gnome-terminal can't easily get a separate WM class — best effort.
+    # The .desktop file with StartupWMClass helps GNOME group it.
+    exec gnome-terminal --hide-menubar \
+        --geometry=130x42 \
+        --title="karpathy" \
+        -- sh -c "$CMD"
+
+else
+    # No GUI terminal — just run in the current shell.
+    exec sh -c "$CMD"
+fi

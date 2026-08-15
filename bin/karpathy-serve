@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# karpathy-serve — start the TUI web server on local-only port.
+#
+# Bound to 127.0.0.1 (not 0.0.0.0) so Lenovo browser access only.
+# Public exposure: see ~/karpathy/docs/web-access.md for CF Access setup.
+set -euo pipefail
+
+KARPATHY_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$KARPATHY_DIR"
+
+if [[ -x "$HOME/.local/bin/uv" ]]; then
+    UV_BIN="$HOME/.local/bin/uv"
+elif command -v uv >/dev/null 2>&1; then
+    UV_BIN="$(command -v uv)"
+else
+    echo "uv not found" >&2
+    exit 1
+fi
+
+exec "$UV_BIN" run --project "$KARPATHY_DIR" python -m karpathy.cli serve --host 127.0.0.1 --port 8090

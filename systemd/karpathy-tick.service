@@ -1,0 +1,21 @@
+[Unit]
+Description=karpathy — one tick (master + worker drain)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=<home>/karpathy/bin/karpathy-tick --limit 3
+Environment=KARPATHY_COST_CAP_USD=1.00
+TimeoutStartSec=600
+Nice=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=karpathy-tick
+
+# Resource ceilings — keep daemon polite on Lenovo.
+CPUQuota=80%
+MemoryMax=1G
+
+[Install]
+WantedBy=default.target

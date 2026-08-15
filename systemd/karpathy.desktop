@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=karpathy
+GenericName=Personal Living AI Agent
+Comment=Inbox, goals and live thoughts from the karpathy daemon
+Exec=<home>/karpathy/bin/karpathy-tui
+Icon=<home>/karpathy/assets/karpathy.png
+Terminal=false
+Categories=Utility;Development;
+Keywords=ai;agent;assistant;karpathy;
+StartupNotify=true
+StartupWMClass=karpathy

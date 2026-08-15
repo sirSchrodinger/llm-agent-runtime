@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# karpathy-audit — periodic self-audit.
+# Runs auditor agent over the last 24h of telemetry + code patterns,
+# queues proposals in the proposals table. Mailer picks them up on
+# the next digest tick.
+set -euo pipefail
+
+KARPATHY_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$KARPATHY_DIR"
+
+if [[ -x "$HOME/.local/bin/uv" ]]; then
+    UV_BIN="$HOME/.local/bin/uv"
+else
+    UV_BIN="$(command -v uv)"
+fi
+
+exec "$UV_BIN" run --project "$KARPATHY_DIR" python -m karpathy.cli audit run --window-hours 24

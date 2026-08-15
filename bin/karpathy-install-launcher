@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Install the karpathy .desktop file into ~/.local/share/applications/
+# so GNOME shows it in Activities / dock with its own icon.
+#
+# Idempotent — re-run safe.
+
+set -euo pipefail
+
+SRC="$(cd "$(dirname "$0")/.." && pwd)/systemd/karpathy.desktop"
+DST_DIR="$HOME/.local/share/applications"
+DST="$DST_DIR/karpathy.desktop"
+
+mkdir -p "$DST_DIR"
+install -m 644 "$SRC" "$DST"
+chmod +x "$SRC"  # also ensure the launcher itself is executable
+
+# Refresh the desktop database so GNOME picks it up immediately.
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database "$DST_DIR" 2>/dev/null || true
+fi
+
+echo "✓ installed: $DST"
+echo "  GNOME Activities'te 'karpathy' aramaya başla — icon görünmeli."
+echo "  Click → bin/karpathy-tui spawn olur → ayrı pencere."
