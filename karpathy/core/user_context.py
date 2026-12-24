@@ -302,24 +302,11 @@ def goal_context_block(goal_key: str, finding_count: int = 3) -> str:
 # ─────────────────────────────────────────────────────────────────────────────
 _PROFILE_PATH = Path.home() / "karpathy" / "USER_PROFILE.md"
 
-_PROFILE_FALLBACK = (
-    "Alperen — Bilkent University (Turkey) undergraduate; physics background, "
-    "heavily self-taught software/AI engineer who ships complete systems solo, fast. "
-    "Shipped: sirschrodinger.com (full-stack Cloudflare Workers/D1/R2/Pages), "
-    "papers-net & karpathy (multi-LLM agent orchestration), a Freqtrade trading stack + "
-    "dashboard, defter/thelecturenotes.com, warmap, a Three.js+Blender 3D room, and "
-    "physics papers via his own LLM tooling. Stack: Python, JS/React/Vite, Cloudflare, "
-    "SQLite, multi-provider LLM orchestration, systemd, Three.js, LaTeX. Based in Turkey, "
-    "remote-only; needs TR-receivable payment (Wise/Payoneer); some api.* endpoints are "
-    "DPI-blocked by TR ISPs. Goal: paid remote AI/software contract work toward ~15-month "
-    "self-sufficiency. Prefers warm, grounded outreach over cold spam; wants honest, "
-    "concrete assessments. Do NOT invent his personal connections — mark a claimed warm "
-    "path VERIFY unless grounded."
-)
+_PROFILE_FALLBACK = "No profile set. Create ~/karpathy/USER_PROFILE.md."
 
 
 def preamble() -> str:
-    """Compact, capability-only Alperen profile for per-packet grounding.
+    """Compact, capability-only operator profile for per-packet grounding.
 
     Re-reads ~/karpathy/USER_PROFILE.md each call (cheap; edits apply next tick).
     Distinct from get_context_block(): small + no private-life data, so it is

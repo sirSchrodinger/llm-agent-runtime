@@ -37,6 +37,6 @@ record + any alerts.
 
 ## Special routines (suggested starters)
 
-- daily — sirschrodinger.com /chat usage delta, defter user activity, hande sign-ups
+- daily — usage delta and new sign-ups of the sites you run
 - weekly — telemetry rollup (cost / latency / cache hits per provider), papers-net activity log, money pipeline value (if any money goal active)
 - monthly — karpathy self-state audit (telemetry health, error rate, skill library growth)
